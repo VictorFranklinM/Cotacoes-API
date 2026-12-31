@@ -16,7 +16,9 @@ class Credentials(BaseModel):
     @classmethod
     def password_fits_bcrypt(cls, value: str) -> str:
         if len(value.encode()) > 72:
-            raise ValueError("A senha deve ter no máximo 72 bytes")
+            raise ValueError(
+                "Senha longa demais. Use até 72 caracteres "
+            )
         return value
 
 
