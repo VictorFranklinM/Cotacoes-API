@@ -1,7 +1,14 @@
 from datetime import datetime
 from decimal import Decimal
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    field_serializer,
+    field_validator,
+    model_validator,
+)
 
 CURRENCY_PATTERN = r"^[A-Za-z]{3,5}$"
 
@@ -10,7 +17,7 @@ class ConversionRequest(BaseModel):
     from_currency: str = Field(pattern=CURRENCY_PATTERN, examples=["USD"])
     to_currency: str = Field(pattern=CURRENCY_PATTERN, examples=["BRL"])
     amount: Decimal = Field(
-        gt=0, le=Decimal("1000000000000"), decimal_places=8, examples=["100.00"]
+        gt=0, le=Decimal("1000000000000"), decimal_places=2, examples=["100.00"]
     )
 
     @field_validator("from_currency", "to_currency")
@@ -36,6 +43,10 @@ class ConversionResponse(BaseModel):
     result: Decimal
     quoted_at: datetime
     created_at: datetime
+
+    @field_serializer("rate")
+    def trim_zeros(self, value: Decimal) -> str:
+        return format(value.normalize(), "f")  # 5.716400000000 -> 5.7164
 
 
 class ConversionPage(BaseModel):

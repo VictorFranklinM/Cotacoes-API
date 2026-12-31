@@ -1,4 +1,4 @@
-from decimal import Decimal
+from decimal import ROUND_HALF_UP, Decimal
 from math import ceil
 
 from app.models import Conversion
@@ -14,7 +14,8 @@ class ConversionService:
 
     def create(self, user_id: int, data: ConversionRequest) -> Conversion:
         rate = self.rates.get_rate(f"{data.from_currency}-{data.to_currency}")
-        result = (data.amount * rate.buy).quantize(Decimal("0.00000001"))
+        # arredonda para 2 casas; meio centavo sobe (0.005 -> 0.01)
+        result = (data.amount * rate.buy).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
         return self.conversions.create(
             Conversion(
                 user_id=user_id,
