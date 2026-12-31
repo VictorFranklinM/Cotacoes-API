@@ -24,6 +24,12 @@ class Settings(BaseSettings):
     jwt_secret: str = Field(min_length=32)
     jwt_expire_minutes: int = Field(default=60, gt=0)
 
+    redis_host: str = "localhost"
+    redis_port: int = 6379
+
+    awesomeapi_url: str = "https://economia.awesomeapi.com.br"
+    rate_cache_ttl_seconds: int = Field(default=60, gt=0)
+
     @property
     def database_url(self) -> URL:
         return URL.create(

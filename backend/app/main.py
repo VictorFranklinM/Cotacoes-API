@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 
 from app.core.errors import register_error_handlers
-from app.routes import auth, users
+from app.routes import auth, rates, users
 from app.schemas.error import ErrorResponse
 
 app = FastAPI(
@@ -17,3 +17,4 @@ app = FastAPI(
 register_error_handlers(app)
 app.include_router(auth.router)
 app.include_router(users.router)
+app.include_router(rates.router)

@@ -4,8 +4,8 @@ from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
 
 
 class Credentials(BaseModel):
-    email: EmailStr = Field(examples=["ana@example.com"])
-    password: str = Field(examples=["senha-segura-123"])
+    email: EmailStr = Field(examples=["pessoa@email.com"])
+    password: str = Field(examples=["senha123"])
 
     @field_validator("email")
     @classmethod
@@ -23,7 +23,7 @@ class Credentials(BaseModel):
 
 
 class RegisterRequest(Credentials):
-    password: str = Field(min_length=8, examples=["senha-segura-123"])
+    password: str = Field(min_length=8, examples=["senha123"])
 
 
 class UserResponse(BaseModel):

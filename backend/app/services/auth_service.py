@@ -4,7 +4,6 @@ from app.core.security import create_access_token, hash_password, verify_passwor
 from app.models import User
 from app.repositories.user_repository import UserRepository
 
-# Usado quando o e-mail não existe, para o login demorar o mesmo tempo nos dois casos
 _DUMMY_HASH = hash_password("senha-que-ninguem-usa")
 
 
