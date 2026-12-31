@@ -1,4 +1,3 @@
-from datetime import datetime
 from decimal import Decimal
 
 from pydantic import (
@@ -9,6 +8,8 @@ from pydantic import (
     field_validator,
     model_validator,
 )
+
+from app.schemas.types import BrasiliaDatetime
 
 CURRENCY_PATTERN = r"^[A-Za-z]{3,5}$"
 
@@ -38,11 +39,11 @@ class ConversionResponse(BaseModel):
     id: int
     from_currency: str
     to_currency: str
-    amount: Decimal
+    amount: Decimal = Field(description="Valor na moeda de origem")
     rate: Decimal = Field(description="Preço de compra usado no cálculo")
-    result: Decimal
-    quoted_at: datetime
-    created_at: datetime
+    result: Decimal = Field(description="Valor na moeda de destino")
+    quoted_at: BrasiliaDatetime = Field(description="Horário da cotação (Brasília)")
+    created_at: BrasiliaDatetime = Field(description="Quando foi salva (Brasília)")
 
     @field_serializer("rate")
     def trim_zeros(self, value: Decimal) -> str:

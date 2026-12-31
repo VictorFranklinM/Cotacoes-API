@@ -6,6 +6,7 @@ from app.clients.awesomeapi import ExternalAPIError, PairNotFound
 from app.main import app
 from app.routes.dependencies import get_current_user
 from app.routes.rates import get_rate_service
+from app.schemas.rate import RateResponse
 
 
 @pytest.fixture
@@ -78,3 +79,12 @@ def test_conversion_rejects_invalid_amount(client, rates, amount):
     response = client.post("/conversions", json=body)
 
     assert response.status_code == 422
+
+
+def test_datetimes_are_returned_in_brasilia_time(client, rates, usd_brl):
+    rates.get_rate.return_value = RateResponse(**usd_brl.model_dump())
+
+    response = client.get("/rates/USD-BRL")
+
+    # a fixture usa 21:00 UTC, que são 18:00 em Brasília
+    assert response.json()["quoted_at"] == "2026-12-30T18:00:00-03:00"
