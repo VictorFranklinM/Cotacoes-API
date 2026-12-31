@@ -4,3 +4,6 @@ line-length = 100
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
 extend-ignore = ["B008"]  # Depends() como valor padrão é o uso normal no FastAPI
+
+[tool.ruff.lint.isort]
+known-third-party = ["alembic"]

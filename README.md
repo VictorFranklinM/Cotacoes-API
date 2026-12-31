@@ -3,14 +3,12 @@
 API REST com autenticação que consulta a [AwesomeAPI](https://docs.awesomeapi.com.br/api-de-moedas)
 e salva conversões de moedas por usuário.
 
-> Em desenvolvimento.
-
 ## Como rodar com Docker
 
 Requer o Docker Desktop.
 
 ```powershell
-Copy-Item .env.example .env   # depois preencha POSTGRES_PASSWORD
+Copy-Item .env.example .env   # depois preencha POSTGRES_PASSWORD e JWT_SECRET
 docker compose up -d --build
 docker compose ps
 ```
@@ -23,8 +21,10 @@ Requer Python 3.12 ou superior.
 
 ```powershell
 cd backend
-py -m venv .venv
+python.exe -m venv .venv
 .venv\Scripts\python -m pip install -r requirements-dev.txt
+docker compose up -d db redis
+.venv\Scripts\python -m alembic upgrade head
 .venv\Scripts\python -m uvicorn app.main:app --reload
 ```
 
