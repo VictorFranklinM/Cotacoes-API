@@ -1,0 +1,22 @@
+# segredos
+.env
+*.env
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Front-end
+node_modules/
+dist/
+
+# Editor e sistema
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
